@@ -19,4 +19,4 @@ WEATHER_STATIONS = {"USW00094728": "Central Park, NY", "USW00014734": "Newark, N
 MONTHS_TO_KEEP = int(os.getenv("MONTHS_TO_KEEP", "12"))      # trip history window
 SNAPSHOT_DAYS_TO_KEEP = int(os.getenv("SNAPSHOT_DAYS", "30"))  # live-status history window
 
-HEADERS = {"User-Agent": "citibike-ops portfolio project (github.com/hellolifenice/citibike-ops)"}
+HEADERS = {"User-Agent": "citibike-ops portfolio project (github.com/krishnap711/citibike-ops)"}
