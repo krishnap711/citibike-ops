@@ -43,7 +43,11 @@ jobs:
               || echo "::warning::snapshot round $i failed, trying again next round"
             gh workflow run update.yml --ref "${{ github.ref_name }}" || true
             echo "::endgroup::"
-            [ "$i" -lt "$ROUNDS" ] && sleep $(( EVERY_SECONDS - ($(date +%s) - start) > 0 ? EVERY_SECONDS - ($(date +%s) - start) : 0 ))
+            # wait for the next round (an "if" so the last round doesn't end the step with an error)
+            if [ "$i" -lt "$ROUNDS" ]; then
+              wait=$(( EVERY_SECONDS - ($(date +%s) - start) ))
+              [ "$wait" -gt 0 ] && sleep "$wait" || true
+            fi
           done
       - name: Start the next run
         if: always()
